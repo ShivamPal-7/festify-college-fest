@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.vercel/
+coverage/
+*.log
+
+# Older duplicate project
+/college-fest/
+
+# Unused root-level controller
+/controllers/
+
+# Large unused artwork archive
+client/public/images/valorant-artwork.zip
