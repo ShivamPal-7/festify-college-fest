@@ -1,8 +1,14 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import api from "../api.js";
 import { useAuth } from "../context/AuthContext.jsx";
+
+const teamSizes = {
+  Solo: 1,
+  Duo: 2,
+  Squad: 4,
+};
 
 export default function EventDetails() {
   const { id } = useParams();
@@ -10,6 +16,7 @@ export default function EventDetails() {
   const navigate = useNavigate();
 
   const [event, setEvent] = useState(null);
+  const [teamType, setTeamType] = useState("Solo");
   const [teamName, setTeamName] = useState("");
   const [members, setMembers] = useState([]);
   const [msg, setMsg] = useState({ type: "", text: "" });
@@ -20,17 +27,41 @@ export default function EventDetails() {
       .get(`/events/${id}`)
       .then(({ data }) => {
         setEvent(data);
-        setMembers(Array(Math.max(data.maxTeamSize - 1, 0)).fill(""));
       })
-      .catch(() => setMsg({ type: "error", text: "Event not found." }));
+      .catch(() =>
+        setMsg({ type: "error", text: "Event not found." })
+      );
   }, [id]);
 
-  const isTeam = event?.maxTeamSize > 1;
+  const availableTeams = Object.keys(teamSizes).filter(
+    (type) => teamSizes[type] <= (event?.maxTeamSize || 1)
+  );
+
+  const selectTeam = (type) => {
+    setTeamType(type);
+    setMembers(Array(teamSizes[type] - 1).fill(""));
+    if (type === "Solo") setTeamName("");
+  };
+
+  const isTeam = teamType !== "Solo";
 
   const register = async (e) => {
     e.preventDefault();
 
     if (!user) return navigate("/login");
+
+    if (isTeam && !teamName.trim()) {
+      setMsg({ type: "error", text: "Please enter a team name." });
+      return;
+    }
+
+    if (members.some((member) => !member.trim())) {
+      setMsg({
+        type: "error",
+        text: "Please enter all team member names.",
+      });
+      return;
+    }
 
     setLoading(true);
     setMsg({ type: "", text: "" });
@@ -38,8 +69,9 @@ export default function EventDetails() {
     try {
       const { data } = await api.post("/registrations", {
         eventId: id,
-        teamName,
-        members: members.filter((m) => m.trim()),
+        teamType,
+        teamName: isTeam ? teamName.trim() : "",
+        members: members.map((member) => member.trim()),
       });
 
       setMsg({
@@ -71,7 +103,12 @@ export default function EventDetails() {
     <main className="min-h-screen bg-[#090611] text-white">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 lg:grid-cols-3">
 
-        <motion.section initial={{ opacity: 0, x: -25 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="lg:col-span-2">
+        <motion.section
+          initial={{ opacity: 0, x: -25 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6 }}
+          className="lg:col-span-2"
+        >
           <div className="overflow-hidden rounded-2xl border border-purple-900/40 shadow-xl shadow-purple-950/20">
             <motion.img
               initial={{ opacity: 0, scale: 1.05 }}
@@ -110,7 +147,7 @@ export default function EventDetails() {
             </h2>
 
             <ul className="mt-4 space-y-3">
-              {event.prizes.map((prize) => (
+              {(event.prizes || []).map((prize) => (
                 <li
                   key={prize}
                   className="flex items-center gap-3 text-zinc-300"
@@ -142,42 +179,79 @@ export default function EventDetails() {
 
           <div className="rounded-xl border border-purple-900/40 bg-[#100b1c] p-4">
             <p className="text-sm text-zinc-400">Entry Fee</p>
+
             <p className="mt-1 text-2xl font-extrabold text-purple-300">
               {event.fee > 0 ? `INR ${event.fee}` : "FREE"}
             </p>
 
             <div className="mt-3 border-t border-purple-900/40 pt-3 text-sm text-zinc-400">
-              {isTeam
-                ? `Team of up to ${event.maxTeamSize}`
-                : "Individual participation"}
+              Maximum team size: {event.maxTeamSize}
+            </div>
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm font-semibold text-zinc-300">
+              Participation Type
+            </label>
+
+            <div className="grid grid-cols-3 gap-2">
+              {availableTeams.map((type) => (
+                <button
+                  key={type}
+                  type="button"
+                  onClick={() => selectTeam(type)}
+                  className={`rounded-xl border px-3 py-3 text-sm font-bold transition ${
+                    teamType === type
+                      ? "border-purple-500 bg-purple-600 text-white"
+                      : "border-purple-900/40 bg-[#100b1c] text-zinc-400 hover:border-purple-500"
+                  }`}
+                >
+                  {type}
+                  <span className="mt-1 block text-xs font-normal">
+                    {teamSizes[type]} {teamSizes[type] === 1 ? "Member" : "Members"}
+                  </span>
+                </button>
+              ))}
             </div>
           </div>
 
           {isTeam && (
-            <>
-              <input
-                required
-                className="field"
-                placeholder="Team name"
-                value={teamName}
-                onChange={(e) => setTeamName(e.target.value)}
-              />
+            <input
+              required
+              className="field"
+              placeholder="Team name"
+              value={teamName}
+              onChange={(e) => setTeamName(e.target.value)}
+            />
+          )}
 
-              {members.map((member, i) => (
+          <div className="space-y-3">
+            <p className="text-sm font-bold text-purple-300">
+              Team Members
+            </p>
+
+            {members.map((member, i) => (
+              <div key={i}>
+                <label className="mb-2 block text-sm text-zinc-400">
+                  Member {i + 2}
+                </label>
+
                 <input
-                  key={i}
+                  required
                   className="field"
-                  placeholder={`Member ${i + 2} name`}
+                  placeholder={`Enter Member ${i + 2} name`}
                   value={member}
                   onChange={(e) =>
-                    setMembers(
-                      members.map((m, j) => (j === i ? e.target.value : m))
+                    setMembers((previous) =>
+                      previous.map((m, j) =>
+                        j === i ? e.target.value : m
+                      )
                     )
                   }
                 />
-              ))}
-            </>
-          )}
+              </div>
+            ))}
+          </div>
 
           <motion.button
             whileHover={{ scale: 1.02, y: -2 }}
@@ -217,5 +291,4 @@ export default function EventDetails() {
     </main>
   );
 }
-
 

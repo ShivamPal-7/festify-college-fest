@@ -35,7 +35,7 @@ const events = [
     fee: 0,
     maxTeamSize: 1,
     rules: ["Individual participation.", "Maximum performance time: 5 minutes."],
-    prizes: ["1st: â‚¹3,000", "2nd: â‚¹1,500"],
+    prizes: ["1st: ₹3,000", "2nd: ₹1,500"],
   },
   {
     title: "Group Singing",
@@ -46,7 +46,7 @@ const events = [
     fee: 200,
     maxTeamSize: 6,
     rules: ["Teams of 2â€“6 members.", "Maximum performance: 8 minutes."],
-    prizes: ["Winner: â‚¹5,000"],
+    prizes: ["Winner: ₹5,000"],
   },
   {
     title: "Solo Dance",
@@ -57,7 +57,7 @@ const events = [
     fee: 50,
     maxTeamSize: 1,
     rules: ["Individual participation.", "Maximum performance: 4 minutes."],
-    prizes: ["Winner: â‚¹3,000"],
+    prizes: ["Winner: ₹3,000"],
   },
   {
     title: "Group Dance",
@@ -68,7 +68,7 @@ const events = [
     fee: 300,
     maxTeamSize: 10,
     rules: ["Teams of 4â€“10 members.", "Maximum performance: 8 minutes."],
-    prizes: ["Winner: â‚¹7,000"],
+    prizes: ["Winner: ₹7,000"],
   },
   {
     title: "Fashion Show",
@@ -79,7 +79,7 @@ const events = [
     fee: 200,
     maxTeamSize: 8,
     rules: ["Teams of 2â€“8 members.", "Appropriate costumes required."],
-    prizes: ["Winner: â‚¹5,000"],
+    prizes: ["Winner: ₹5,000"],
   },
   {
     title: "Drama and Skit",
@@ -90,7 +90,7 @@ const events = [
     fee: 150,
     maxTeamSize: 10,
     rules: ["Teams of 3â€“10 members.", "Maximum performance: 12 minutes."],
-    prizes: ["Winner: â‚¹4,000"],
+    prizes: ["Winner: ₹4,000"],
   },
   {
     title: "Battle of Bands",
@@ -101,7 +101,7 @@ const events = [
     fee: 300,
     maxTeamSize: 8,
     rules: ["Teams of 3â€“8 members.", "Original or cover music allowed."],
-    prizes: ["Winner: â‚¹8,000"],
+    prizes: ["Winner: ₹8,000"],
   },
   {
     title: "Poetry and Shayari",
@@ -112,7 +112,7 @@ const events = [
     fee: 0,
     maxTeamSize: 1,
     rules: ["Individual participation.", "Maximum time: 4 minutes."],
-    prizes: ["Winner: â‚¹1,500"],
+    prizes: ["Winner: ₹1,500"],
   },
   {
     title: "Stand-up Comedy",
@@ -123,7 +123,7 @@ const events = [
     fee: 0,
     maxTeamSize: 1,
     rules: ["Individual participation.", "Maximum time: 5 minutes."],
-    prizes: ["Winner: â‚¹2,000"],
+    prizes: ["Winner: ₹2,000"],
   },
   {
     title: "Traditional Day",
@@ -134,7 +134,7 @@ const events = [
     fee: 0,
     maxTeamSize: 1,
     rules: ["Traditional attire required.", "Respect all cultures."],
-    prizes: ["Best Traditional Look: â‚¹1,500"],
+    prizes: ["Best Traditional Look: ₹1,500"],
   },
 
   // TECHNICAL EVENTS
@@ -147,7 +147,7 @@ const events = [
     fee: 200,
     maxTeamSize: 4,
     rules: ["Teams of 2â€“4 members.", "Original projects only."],
-    prizes: ["1st: â‚¹10,000", "2nd: â‚¹5,000", "3rd: â‚¹2,000"],
+    prizes: ["1st: ₹10,000", "2nd: ₹5,000", "3rd: ₹2,000"],
   },
   {
     title: "Coding Competition",
@@ -158,7 +158,7 @@ const events = [
     fee: 50,
     maxTeamSize: 1,
     rules: ["Individual participation.", "Languages: C, C++, Java, Python."],
-    prizes: ["Winner: â‚¹3,000"],
+    prizes: ["Winner: ₹3,000"],
   },
   {
     title: "Web Design Challenge",
@@ -169,7 +169,7 @@ const events = [
     fee: 100,
     maxTeamSize: 2,
     rules: ["Individual or pairs.", "Submit working website."],
-    prizes: ["Winner: â‚¹4,000"],
+    prizes: ["Winner: ₹4,000"],
   },
   {
     title: "Tech Quiz",
@@ -180,7 +180,7 @@ const events = [
     fee: 50,
     maxTeamSize: 2,
     rules: ["Teams of 1â€“2 members."],
-    prizes: ["Winner: â‚¹2,500"],
+    prizes: ["Winner: ₹2,500"],
   },
   {
     title: "Project Exhibition",
@@ -191,7 +191,7 @@ const events = [
     fee: 100,
     maxTeamSize: 4,
     rules: ["Teams of up to 4 members.", "Working prototype preferred."],
-    prizes: ["Winner: â‚¹5,000"],
+    prizes: ["Winner: ₹5,000"],
   },
   {
     title: "Debugging Challenge",
@@ -202,7 +202,7 @@ const events = [
     fee: 50,
     maxTeamSize: 1,
     rules: ["Individual participation.", "Time-limited challenge."],
-    prizes: ["Winner: â‚¹2,000"],
+    prizes: ["Winner: ₹2,000"],
   },
 
   // SPORTS EVENTS
@@ -215,7 +215,7 @@ const events = [
     fee: 100,
     maxTeamSize: 6,
     rules: ["Teams of up to 6 members.", "Sports shoes required."],
-    prizes: ["Winner: â‚¹8,000 + Trophy"],
+    prizes: ["Winner: ₹8,000 + Trophy"],
   },
   {
     title: "Cricket Tournament",
@@ -226,7 +226,7 @@ const events = [
     fee: 500,
     maxTeamSize: 11,
     rules: ["Teams of up to 11 members.", "Standard cricket rules apply."],
-    prizes: ["Winner: â‚¹10,000"],
+    prizes: ["Winner: ₹10,000"],
   },
   {
     title: "Badminton Championship",
@@ -237,7 +237,7 @@ const events = [
     fee: 100,
     maxTeamSize: 2,
     rules: ["Singles or doubles.", "Bring your own racket."],
-    prizes: ["Winner: â‚¹3,000"],
+    prizes: ["Winner: ₹3,000"],
   },
   {
     title: "Chess Championship",
@@ -248,7 +248,7 @@ const events = [
     fee: 50,
     maxTeamSize: 1,
     rules: ["Individual participation.", "Standard chess rules."],
-    prizes: ["Winner: â‚¹2,000"],
+    prizes: ["Winner: ₹2,000"],
   },
   {
     title: "Volleyball Tournament",
@@ -259,7 +259,7 @@ const events = [
     fee: 200,
     maxTeamSize: 6,
     rules: ["Teams of up to 6 players."],
-    prizes: ["Winner: â‚¹6,000"],
+    prizes: ["Winner: ₹6,000"],
   },
 
   // GAMING EVENTS
@@ -272,7 +272,7 @@ const events = [
     fee: 100,
     maxTeamSize: 4,
     rules: ["Squads of 4 players.", "Own game account required."],
-    prizes: ["Winner: â‚¹5,000"],
+    prizes: ["Winner: ₹5,000"],
   },
   {
     title: "Valorant Championship",
@@ -283,7 +283,7 @@ const events = [
     fee: 200,
     maxTeamSize: 5,
     rules: ["Teams of 5 players.", "Own game account required."],
-    prizes: ["Winner: â‚¹7,000"],
+    prizes: ["Winner: ₹7,000"],
   },
   {
     title: "EA Sports FC Challenge",
@@ -294,7 +294,7 @@ const events = [
     fee: 50,
     maxTeamSize: 1,
     rules: ["Individual participation.", "Controller provided."],
-    prizes: ["Winner: â‚¹2,500"],
+    prizes: ["Winner: ₹2,500"],
   },
   {
     title: "Free Fire Tournament",
@@ -305,7 +305,7 @@ const events = [
     fee: 100,
     maxTeamSize: 4,
     rules: ["Squads of 4 players.", "Own game account required."],
-    prizes: ["Winner: â‚¹4,000"],
+    prizes: ["Winner: ₹4,000"],
   },
 
   // CREATIVE EVENTS
@@ -318,7 +318,7 @@ const events = [
     fee: 50,
     maxTeamSize: 1,
     rules: ["Original photographs only.", "One entry per participant."],
-    prizes: ["Winner: â‚¹2,500"],
+    prizes: ["Winner: ₹2,500"],
   },
   {
     title: "Poster Making",
@@ -329,7 +329,7 @@ const events = [
     fee: 50,
     maxTeamSize: 1,
     rules: ["Individual participation.", "Materials provided."],
-    prizes: ["Winner: â‚¹2,000"],
+    prizes: ["Winner: ₹2,000"],
   },
   {
     title: "Reel Making",
@@ -340,7 +340,7 @@ const events = [
     fee: 50,
     maxTeamSize: 2,
     rules: ["Original video content.", "Maximum duration: 60 seconds."],
-    prizes: ["Winner: â‚¹3,000"],
+    prizes: ["Winner: ₹3,000"],
   },
   {
     title: "Painting Competition",
@@ -351,7 +351,7 @@ const events = [
     fee: 50,
     maxTeamSize: 1,
     rules: ["Individual participation.", "Painting materials provided."],
-    prizes: ["Winner: â‚¹2,500"],
+    prizes: ["Winner: ₹2,500"],
   },
   {
     title: "Rangoli Competition",
@@ -362,7 +362,7 @@ const events = [
     fee: 50,
     maxTeamSize: 2,
     rules: ["Individual or pairs.", "Design must be original."],
-    prizes: ["Winner: â‚¹2,000"],
+    prizes: ["Winner: ₹2,000"],
   },
 ];
 
@@ -430,4 +430,5 @@ console.log(`Successfully added or updated ${events.length} events.`);
 
 await mongoose.disconnect();
 process.exit(0);
+
 

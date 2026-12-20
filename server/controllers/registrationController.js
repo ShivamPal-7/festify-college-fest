@@ -1,4 +1,4 @@
-import crypto from "node:crypto";
+﻿import crypto from "node:crypto";
 import Razorpay from "razorpay";
 import Event from "../models/Event.js";
 import Registration from "../models/Registration.js";
@@ -16,28 +16,56 @@ const getRazorpay = () => {
 
 // Register for an event
 export const createRegistration = async (req, res) => {
-  const { eventId, teamName, members } = req.body || {};
+  const { eventId, teamType, teamName, members } = req.body || {};
 
   const event = await Event.findById(eventId);
+
   if (!event) {
     return res.status(404).json({ message: "Event not found" });
   }
 
-  const isTeam = event.maxTeamSize > 1;
+  const selectedType = teamType || "Solo";
+
+  const teamSizes = {
+    Solo: 1,
+    Duo: 2,
+    Squad: 4,
+  };
+
+  if (!teamSizes[selectedType]) {
+    return res.status(400).json({ message: "Invalid team type" });
+  }
+
+  const totalMembers = teamSizes[selectedType];
+
+  if (totalMembers > event.maxTeamSize) {
+    return res.status(400).json({
+      message: `This event allows a maximum of ${event.maxTeamSize} members`,
+    });
+  }
+
   const team = String(teamName || "").trim();
 
   const teammates = (Array.isArray(members) ? members : [])
     .map((m) => String(m).trim())
     .filter(Boolean);
 
-  if (isTeam) {
+  if (selectedType === "Solo") {
+    if (teammates.length !== 0) {
+      return res.status(400).json({
+        message: "Solo registration cannot include additional members",
+      });
+    }
+  } else {
     if (!team) {
-      return res.status(400).json({ message: "Team name is required" });
+      return res.status(400).json({
+        message: "Team name is required",
+      });
     }
 
-    if (teammates.length > event.maxTeamSize - 1) {
+    if (teammates.length !== totalMembers - 1) {
       return res.status(400).json({
-        message: `A team can have at most ${event.maxTeamSize} people, including you`,
+        message: `Please enter all ${totalMembers - 1} additional member names`,
       });
     }
   }
@@ -48,8 +76,9 @@ export const createRegistration = async (req, res) => {
     const registration = await Registration.create({
       event: event._id,
       user: req.user.id,
-      teamName: isTeam ? team : undefined,
-      members: isTeam ? teammates : [],
+      teamType: selectedType,
+      teamName: selectedType === "Solo" ? undefined : team,
+      members: teammates,
       paymentStatus: paid ? "unpaid" : "free",
       status: paid ? "pending" : "confirmed",
     });
@@ -61,10 +90,10 @@ export const createRegistration = async (req, res) => {
         message: "You are already registered for this event",
       });
     }
+
     throw err;
   }
 };
-
 // Get Razorpay payment order
 export const createPaymentOrder = async (req, res) => {
   const registration = await Registration.findOne({
@@ -205,3 +234,4 @@ export const allRegistrations = async (req, res) => {
 
   res.json(regs);
 };
+

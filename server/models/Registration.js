@@ -14,12 +14,21 @@ const registrationSchema = new mongoose.Schema(
       required: true,
     },
 
-    teamName: {
-      type: String,
-      trim: true,
-    },
+    teamType: {
+  type: String,
+  enum: ["Solo", "Duo", "Squad"],
+  default: "Solo",
+},
 
-    members: [String],
+teamName: {
+  type: String,
+  trim: true,
+},
+
+members: {
+  type: [String],
+  default: [],
+},
 
     paymentStatus: {
       type: String,

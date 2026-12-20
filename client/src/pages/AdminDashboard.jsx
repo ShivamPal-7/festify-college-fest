@@ -412,9 +412,25 @@ const totalPaidRevenue = registrations.reduce(
                               {r.event?.title || "Unknown Event"}
                             </td>
 
-                            <td className="py-5 text-zinc-400">
-                              {r.teamName || "Individual"}
-                            </td>
+                           <td className="py-5 text-zinc-400">
+  <p className="font-semibold text-purple-300">
+    {r.teamType || (r.teamName ? "Team" : "Solo")}
+  </p>
+
+  {r.teamName && (
+    <p className="mt-1">{r.teamName}</p>
+  )}
+
+  <div className="mt-2 space-y-1 text-xs">
+    <p>Member 1: {r.user?.name || "Unknown"}</p>
+
+    {(r.members || []).map((member, index) => (
+      <p key={index}>
+        Member {index + 2}: {member}
+      </p>
+    ))}
+  </div>
+</td>
 
                             <td className="py-5 text-xs text-zinc-400">
                               {r.createdAt
