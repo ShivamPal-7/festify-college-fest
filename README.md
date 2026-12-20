@@ -1,60 +1,130 @@
-# 🎉 Festify – College Fest Registration System
+<div align="center">
 
-A full-stack College Fest Registration System built using the MERN stack. Festify provides a platform for students to explore college events, register individually or as teams, manage their registrations, and complete online payments.
+# 🎉 FESTIFY.
 
-The platform also provides an admin dashboard for managing events, participants, and registrations.
+### COLLEGE FEST REGISTRATION PLATFORM
+
+**Compete. Perform. Win.**
+
+A full-stack MERN application designed to simplify college fest event discovery, team registration, participant management and online payments.
+
+<br/>
+
+[🌐 Live Website](https://festify-college-fest.vercel.app/) • [📂 GitHub Repository](https://github.com/ShivamPal-7/festify-college-fest)
+
+<br/>
+
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+
+</div>
+
+---
+
+## 📌 About the Project
+
+**Festify** is a college fest registration platform built using the MERN stack.
+
+It provides students with a centralized platform to discover events, explore event details, register individually or in teams, and complete online payments.
+
+Administrators can manage events, monitor registrations, view participants and track payment information through a dedicated dashboard.
 
 ## ✨ Features
 
 ### 👨‍🎓 Student Features
+
 - Student registration and login.
-- Browse and explore college fest events.
-- Search, filter, and sort events.
-- View detailed event information.
-- Register for individual and team events.
-- Student dashboard with registration details.
+- Browse all available college fest events.
+- Search, filter and sort events.
+- View event descriptions, dates, venues, fees and prizes.
+- Individual and team registration.
+- Solo, Duo and Squad participation.
+- Student dashboard.
 - Track registration and payment status.
-- Online payment integration using Razorpay.
 
 ### 🛠️ Admin Features
-- Dedicated admin dashboard.
-- Dashboard overview and statistics.
-- Create and manage fest events.
-- Manage participants and registrations.
-- View payment information.
 
-### 💳 Payment Integration
+- Dedicated admin dashboard.
+- Dashboard statistics.
+- Create, update and delete events.
+- Manage event participants.
+- Search participant information.
+- View team details and registrations.
+- Monitor payment information.
+
+## 📸 Project Screenshots
+
+### 🏠 Homepage
+![Festify Homepage](screenshots/homepage.png)
+
+### 🎯 Events Listing
+![Events Listing](screenshots/events.png)
+
+### 📝 Event Details & Registration
+![Event Details](screenshots/event-details.png)
+
+### ⚙️ Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### 💳 Payment System
+
 - Razorpay payment gateway integration.
+- Create payment orders through the backend.
 - Server-side payment verification.
 - Payment status management.
 
-## 🧰 Technology Stack
+## 🖥️ Technology Stack
 
 | Category | Technologies |
 |---|---|
 | Frontend | React.js, Vite |
 | Styling | Tailwind CSS |
 | Backend | Node.js, Express.js |
-| Database | MongoDB, Mongoose |
+| Database | MongoDB Atlas, Mongoose |
 | Authentication | JWT, bcryptjs |
 | Payments | Razorpay |
 | Animations | Framer Motion |
 | API Communication | Axios |
-| Development Tools | VS Code, Git, GitHub |
+| Deployment | Vercel, Render |
+| Version Control | Git, GitHub |
 
-## 📁 Project Structure
+## 🏗️ Project Architecture
 
 ```text
-college-fest/
+                 STUDENT / ADMIN
+                       |
+                       ▼
+              REACT FRONTEND
+                 (Vercel)
+                       |
+                       ▼
+                EXPRESS API
+                  (Render)
+                       |
+             ┌─────────┴─────────┐
+             ▼                   ▼
+        MONGODB ATLAS         RAZORPAY
+          Database          Payment Gateway
+```
+
+### Project Structure
+
+```text
+festify-college-fest/
 │
 ├── client/
 │   ├── public/
 │   │   └── images/
-│   └── src/
-│       ├── components/
-│       ├── pages/
-│       ├── context/
-│       └── api.js
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── context/
+│   │   └── api.js
+│   └── package.json
 │
 ├── server/
 │   ├── config/
@@ -74,19 +144,15 @@ college-fest/
 
 ### Prerequisites
 
-Make sure you have installed:
-
 - Node.js and npm
-- MongoDB Atlas account or a local MongoDB installation
+- MongoDB Atlas account or local MongoDB
 - Git
 
-### 1. Clone the Repository
+### 1. Clone Repository
 
 ```bash
 git clone https://github.com/ShivamPal-7/festify-college-fest.git
-```
 
-```bash
 cd festify-college-fest
 ```
 
@@ -97,25 +163,15 @@ cd server
 npm install
 ```
 
-Create a `.env` file inside the `server` folder.
-
-Add the following environment variables:
+Create a `.env` file inside the `server` directory:
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_secure_jwt_secret
+JWT_SECRET=your_jwt_secret
 CLIENT_URL=http://localhost:5173
 RAZORPAY_KEY_ID=your_razorpay_key_id
 RAZORPAY_KEY_SECRET=your_razorpay_key_secret
-```
-
-Replace the placeholder values with your actual credentials.
-
-Run the database seed script if you want to populate the initial event and admin data:
-
-```bash
-npm run seed
 ```
 
 Start the backend:
@@ -124,13 +180,17 @@ Start the backend:
 npm run dev
 ```
 
-Backend runs locally at:
+Backend URL:
 
-`http://localhost:5000`
+```text
+http://localhost:5000
+```
 
 Health check:
 
-`http://localhost:5000/api/health`
+```text
+http://localhost:5000/api/health
+```
 
 ### 3. Frontend Setup
 
@@ -141,7 +201,7 @@ cd client
 npm install
 ```
 
-Create a `.env` file inside the `client` folder:
+Create a `.env` file inside the `client` directory:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
@@ -155,40 +215,37 @@ npm run dev
 
 Open:
 
-`http://localhost:5173`
+```text
+http://localhost:5173
+```
 
 ## 🔐 Environment Variables
 
-Never upload `.env` files, database credentials, JWT secrets, or Razorpay secret keys to GitHub.
+Keep all credentials secure.
 
-Use your own credentials when setting up the project.
+Never upload:
 
-For production deployment, configure the environment variables through your hosting provider's dashboard.
+- MongoDB connection strings.
+- JWT secrets.
+- Razorpay secret keys.
+- `.env` files.
 
-## 💳 Razorpay Configuration
-
-Festify uses Razorpay for online payments.
-
-To configure payments:
-
-1. Create a Razorpay account.
-2. Obtain your API keys from the Razorpay dashboard.
-3. Add the keys to the backend environment variables.
-4. Configure the frontend with the appropriate public API key if required.
-
-Use Razorpay test mode while developing and testing.
-
-Never expose your Razorpay secret key in frontend code.
+Use environment variables in your hosting provider for production deployment.
 
 ## 🚀 Deployment
 
-The project is prepared for deployment using:
+Festify is deployed using:
 
-- Backend: Render
-- Frontend: Vercel
-- Database: MongoDB Atlas
+| Service | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | MongoDB Atlas |
+| Payment Gateway | Razorpay |
 
-Production environment variables and frontend API configuration must be updated before deployment.
+### Live Application
+
+🌐 https://festify-college-fest.vercel.app/
 
 ## 👨‍💻 Developer
 
@@ -196,10 +253,16 @@ Production environment variables and frontend API configuration must be updated 
 
 Computer Science Student | MERN Stack Developer
 
-GitHub: [ShivamPal-7](https://github.com/ShivamPal-7)
+GitHub: [@ShivamPal-7](https://github.com/ShivamPal-7)
 
-Project Repository: [Festify – College Fest Registration System](https://github.com/ShivamPal-7/festify-college-fest)
+Project: [Festify – College Fest Registration System](https://github.com/ShivamPal-7/festify-college-fest)
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
+<div align="center">
+
+### ⭐ If you like this project, consider giving it a star!
+
+**Built with ❤️ using the MERN Stack**
+
+</div>
